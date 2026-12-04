@@ -260,6 +260,12 @@
       font-size: 24px;
       line-height: 36px;
     }
+    /* 400px 이하(아이폰 미니 375px 등): 24px이면 끝의 】만 다음 줄로 떨어짐 → 글자를 줄이고 한 줄 고정.
+       22px로 하되 320px처럼 더 좁은 화면에서는 화면 폭에 맞춰 더 작아짐(넘쳐서 가로 스크롤 생기지 않게).
+       글자 줄 폭 ≈ 글자 크기 × 15(추정) → (화면 폭 − 좌우 여백 32px) ÷ 15.5로 상한 */
+    @media (max-width: 400px) {
+      .hero__meta { font-size: min(22px, calc((100vw - 32px) / 15.5)); white-space: nowrap; }
+    }
     .hero .btn { justify-self: center; }   /* 모든 화면에서 ▼ 위 가운데에 신청하기 버튼 */
 
     /* ---------- 섹션 공통 ---------- */
