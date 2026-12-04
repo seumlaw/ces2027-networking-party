@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>2027 CES SEUM Dinner Networking Party</title>
+  <title>CES 2027 SEUM Dinner Networking Party</title>
   <meta name="description" content="【페이지 설명】">
   <!-- 검색 결과에 나오지 않게 함. 공개 전에 뺄지 정하기(CLAUDE.md 공개 전 점검) -->
   <meta name="robots" content="noindex">
 
   <!-- 카카오톡·SNS 공유 미리보기: og:url, og:image는 공개 주소(GitHub Pages) 기준 -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="2027 CES SEUM Dinner Networking Party">
+  <meta property="og:title" content="CES 2027 SEUM Dinner Networking Party">
   <meta property="og:description" content="【공유 미리보기 설명】">
   <meta property="og:image" content="https://seumlaw.github.io/ces2027-networking-party/og-image.png">
   <meta property="og:url" content="https://seumlaw.github.io/ces2027-networking-party/">
@@ -181,17 +181,23 @@
     /* ---------- 1. 히어로 ---------- */
     /* 히어로 높이: 화면 가득(주소창이 보이는 상태의 화면 높이 svh). svh를 모르는 브라우저는 앞 줄의 vh를 씀.
        내용이 화면보다 길면(낮은 화면) 히어로가 내용만큼 늘어남(min-height).
-       모바일도 첫 화면에는 하단 고정 버튼이 없으므로(히어로 버튼이 보이는 동안 숨김) 모든 화면에서 내용은 화면 가운데.
+       두 구역으로 나눔: 위(.hero__main = 제목·날짜)는 남는 높이를 다 쓰고 그 안에서 세로 가운데,
+       아래(신청하기 버튼)는 ▼ 바로 위. 버튼이 흐름 안에 있어서 낮은 화면에서도 제목과 겹치지 않음.
        위아래 여백 64px = ▼ 누르는 영역 48px + 내용과의 간격 16px */
     .hero {
       position: relative;          /* 첫 등장 진행 바(.boot)와 ▼를 히어로 안에 겹쳐 놓기 위해 */
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
-      place-content: center;
+      grid-template-rows: 1fr auto;
       gap: 36px;
       padding: 64px 0;
       text-align: center;
+    }
+    .hero__main {
+      align-self: center;
+      display: grid;
+      gap: 36px;
     }
 
     /* ▼ 아래 내용 보기: RPG 대화창 표시. 4px 픽셀 7·5·3·1칸 = 28×16px, 흰색.
@@ -214,6 +220,9 @@
     @keyframes more-bob { 50% { transform: translateY(4px); } }
     .more.is-hidden { visibility: hidden; }        /* 40px 넘게 스크롤하면 숨김(탭 키로도 안 감) */
     #about { scroll-margin-top: 24px; }            /* ▼를 누르면 제목 위로 24px 여유를 두고 멈춤 */
+    /* 행사 소개 위 간격: 히어로 아래 여백 64px + 32px = 96px(768px 이상 64 + 56 = 120px)
+       → ▼가 사라진 뒤 히어로 버튼 ~ 행사 소개 제목이 섹션 사이 간격과 같아짐 */
+    #about { margin-top: 32px; }
     html { scroll-behavior: smooth; }
     /* 히어로 제목 세 줄: 2027 CES / SEUM Dinner / Networking Party
        외곽선 두께가 줄마다 달라서 .outline을 줄마다 따로 붙임 */
@@ -241,6 +250,8 @@
       color: var(--green);
     }
     .hero__title span { display: block; }   /* 600px 이하: SEUM / Dinner 두 줄 */
+    /* 마지막 줄 CES 2027: 위 Networking Party와 빈 줄 하나만큼 띄움(899px 이하 24px, 900px 이상 48px) */
+    .hero__year { margin-top: 24px; }
     .ces-c { color: var(--cyan); }
     .ces-e { color: var(--yellow); }
     .ces-s { color: var(--green); }
@@ -249,7 +260,7 @@
       font-size: 24px;
       line-height: 36px;
     }
-    .hero .btn { justify-self: center; }   /* 모든 화면에서 날짜 아래 가운데에 신청하기 버튼 */
+    .hero .btn { justify-self: center; }   /* 모든 화면에서 ▼ 위 가운데에 신청하기 버튼 */
 
     /* ---------- 섹션 공통 ---------- */
     section + section { margin-top: 96px; }
@@ -261,11 +272,25 @@
       letter-spacing: 1px;
       color: var(--green);
       margin-bottom: 24px;
+      text-align: center;          /* 섹션 제목 가운데 정렬 */
     }
     .panel {
       margin: 4px;                 /* 흰 테두리(바깥 4px)가 잘리지 않게 */
       padding: 24px 20px;
       background: rgba(0, 0, 0, 0.6);
+    }
+
+    /* 행사 소개: 본문 가운데 정렬 */
+    .about-text { text-align: center; }
+    /* 행사 소개 아래 안내 한 줄: 본문보다 연하고 작게(본문 16px → 14px, 768px 이상 18px → 16px) */
+    .about-note {
+      margin-top: 24px;            /* 빈 줄 하나만큼 띄움 */
+      font-size: 14px;
+      line-height: 22px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    @media (min-width: 768px) {
+      .about-note { font-size: 16px; line-height: 26px; }
     }
 
     /* 일시·장소, 문의: 항목 이름 + 값 */
@@ -287,9 +312,55 @@
       color: var(--yellow);
     }
 
-    /* 페이지 맨 아래 신청하기 버튼: 가운데 정렬 */
+    /* 추후 공개 예정: 10칸 로딩바(1칸 = 10%, 지금 6칸 채움 = 60%). 다음 칸만 1초 간격으로 깜빡임.
+       퍼센트를 바꿀 때는 HTML의 숫자와 is-on 칸 수를 같이 바꾸세요.
+       바 틀은 첫 등장 진행 바(.boot__bar)와 같은 흰 픽셀 테두리 4px, 채움 색도 같은 파랑.
+       칸 높이: 600px 이하 16px, 601px 이상 28px, 900px 이상 40px(첫 등장 바와 같은 값) */
+    .coming {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+    .coming__head {
+      display: flex;
+      justify-content: space-between;
+      width: min(calc(100% - 8px), 600px);
+      font-family: "Mona12", sans-serif;
+      font-size: 18px;
+      line-height: 18px;
+      color: var(--white);
+      -webkit-font-smoothing: none;
+    }
+    .coming__bar {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      width: min(calc(100% - 8px), 600px);
+      height: 16px;
+      margin: 4px 0;               /* 흰 테두리(바깥 4px) 자리 */
+      box-shadow:
+        4px 0 0 var(--white), -4px 0 0 var(--white),
+        0 4px 0 var(--white), 0 -4px 0 var(--white);
+    }
+    .coming__bar .is-on,
+    .coming__bar .is-next { background: var(--blue); }
+    .coming__bar .is-next { animation: coming-blink 1s step-end infinite; }
+    @keyframes coming-blink { 50% { opacity: 0; } }
+    .coming__text {
+      font-family: var(--pixel);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 24px;
+      color: var(--yellow);
+      -webkit-font-smoothing: none;
+    }
+
+    /* 본문 신청하기 버튼(일시·장소·프로그램과 문의 사이): 가운데 정렬.
+       위 간격은 좁게(40px, 768px 이상 48px) → 일시·장소·프로그램의 마무리 행동처럼 붙여 보이게.
+       아래 간격(문의까지)은 섹션 사이 간격과 같게(96px, 768px 이상 120px) */
     .page-cta {
-      margin-top: 96px;
+      margin: 40px 0 96px;
       display: flex;
       justify-content: center;
     }
@@ -533,6 +604,7 @@
       .hero__title span { display: inline; }
       .boot__bar { height: 28px; }                 /* 바깥 높이 36px */
       .boot__num, .boot__ready { font-size: 36px; line-height: 36px; }
+      .coming__bar { height: 28px; }
     }
 
     /* ---------- 768px 이상(태블릿): 고정 버튼 없앰, 글자 키움 ---------- */
@@ -540,7 +612,8 @@
       body { font-size: 18px; line-height: 30px; padding-bottom: 0; }
       main, footer { padding: 0 32px; }
       .cta-fixed { display: none; }
-      .page-cta { margin-top: 120px; }
+      .page-cta { margin: 48px 0 120px; }
+      #about { margin-top: 56px; }
       section + section { margin-top: 120px; }
       h2 {
         --s: 3px; --k: 2px; --b: 2px;
@@ -573,10 +646,14 @@
         letter-spacing: 9px;
         padding-left: 9px;
       }
+      .hero__year { margin-top: 48px; }
       .boot__bar { height: 40px; }                 /* 바깥 높이 48px(시안 값) */
       .boot__rocket { --rocket-size: 36px; }       /* 진행 바 로켓: 899px 이하 24px, 900px 이상 36px */
       .boot__label { margin-top: 56px; }          /* 로켓이 36px라 4 + 8 + 36 + 8 */
       .boot__num, .boot__ready { font-size: 40px; line-height: 40px; }   /* 시안 값(12의 배수 아님) */
+      .coming__bar { height: 40px; }
+      .coming { gap: 24px; }
+      .coming__head { font-size: 24px; line-height: 24px; }   /* 추후 공개 예정은 모든 화면 24px */
     }
 
     /* 움직임 줄이기 설정이면 별 반짝임·첫 등장 연출을 끄고 완성된 화면만 보여 줌
@@ -588,6 +665,7 @@
       .btn .rocket { animation: none; }           /* 버튼 로켓은 흔들지 않고 제자리 */
       .boot-1, .boot-2, .boot-3, .boot-4, .boot-btn, .cta-fixed { animation: none !important; }
       .more svg { animation: none; }              /* ▼는 튀지 않고 그냥 보임 */
+      .coming__bar .is-next { animation: none; background: none; }   /* 로딩바는 채운 칸에 멈춰 있음 */
       html { scroll-behavior: auto; }             /* ▼를 누르면 미끄러지지 않고 바로 이동 */
     }
   </style>
@@ -627,13 +705,17 @@
         </div>
       </div>
 
-      <h1>
-        <span class="hero__event outline boot-1">2027 <span class="ces-c">C</span><span class="ces-e">E</span><span class="ces-s">S</span></span>
-        <span class="hero__title outline boot-2"><span>SEUM</span> <span>Dinner</span></span>
-        <span class="hero__event outline boot-3">Networking Party</span>
-      </h1>
-      <p class="hero__meta boot-4">【 Wednesday, January 10, 2027 】</p>
-      <a class="btn boot-btn" href="【구글폼 링크】" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>신청하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
+      <!-- 위 구역: 제목·날짜(남는 높이의 세로 가운데) -->
+      <div class="hero__main">
+        <h1>
+          <span class="hero__title outline boot-1"><span>SEUM</span> <span>Dinner</span></span>
+          <span class="hero__event outline boot-2">Networking Party</span>
+          <span class="hero__event hero__year outline boot-3"><span class="ces-c">C</span><span class="ces-e">E</span><span class="ces-s">S</span> 2027</span>
+        </h1>
+        <p class="hero__meta boot-4">【 Las Vegas, January, 2027 】</p>
+      </div>
+      <!-- 아래 구역: 신청하기 버튼(▼ 바로 위) -->
+      <a class="btn boot-btn" href="【구글폼 링크】" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>사전 신청 하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
 
       <!-- ▼ 아래 내용 보기(신청하기 버튼과 함께 등장) -->
       <a class="more boot-btn" href="#about" aria-label="아래 내용 보기">
@@ -646,12 +728,31 @@
     <!-- 2. 행사 소개 -->
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title" class="outline">행사 소개</h2>
-      <div class="panel pixel-box">
-        <p>CES 2027을 찾는 분들과 함께하는 저녁 네트워킹 파티에 초대합니다. 법무법인 세움이 기술과 산업 현장에서 활동하는 분들을 한자리에 모십니다. 편안한 저녁 식사와 함께 새로운 인연과 이야기를 나눠 보세요.</p>
+      <div class="panel pixel-box about-text">
+        <p>CES 2027 기간 라스베이거스에 모이는 한국 스타트업 · 기업 · 투자자 분들을 저녁 자리에 초대합니다.<br>
+          법무법인 세움은 2012년부터 스타트업의 설립부터 투자, M&A, IPO까지 함께해 왔습니다.<br>
+          <br>
+          낯선 도시에서 같은 고민을 가진 분들을 만나는 하루 저녁,<br> 
+          편하게 식사하며 이야기 나눠 보세요.
+        </p>
+        <p class="about-note">* 사전 신청자에 한해 확정 후 개별 안내드립니다.</p>
       </div>
     </section>
 
-    <!-- 3. 일시·장소 -->
+    <!-- 3. 일시·장소·프로그램 (추후 공개 전)
+         공개할 때는 이 섹션을 지우고, 아래 주석 속 원래 섹션 두 개의 주석을 풀면 됩니다. -->
+    <section aria-labelledby="info-title">
+      <h2 id="info-title" class="outline">일시 · 장소 · 프로그램</h2>
+      <div class="coming panel pixel-box">
+        <div class="coming__head" aria-hidden="true"><span>LOADING...</span><span>60%</span></div>
+        <div class="coming__bar" aria-hidden="true">
+          <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-next"></i><i></i><i></i><i></i>
+        </div>
+        <p class="coming__text">추후 공개 예정</p>
+      </div>
+    </section>
+
+    <!-- [보관] 3. 일시·장소
     <section aria-labelledby="when-title">
       <h2 id="when-title" class="outline">일시 · 장소</h2>
       <dl class="info panel pixel-box">
@@ -660,8 +761,9 @@
         <div><dt class="label">주소</dt><dd>【 3663 S Las Vegas Blvd suite 580 Las Vegas, NV 89109-4345 】</dd></div>
       </dl>
     </section>
+    -->
 
-    <!-- 4. 프로그램 (줄 수는 원고에 맞춰 늘리거나 줄이세요) -->
+    <!-- [보관] 4. 프로그램 (줄 수는 원고에 맞춰 늘리거나 줄이세요)
     <section aria-labelledby="program-title">
       <h2 id="program-title" class="outline">프로그램</h2>
       <ol class="program panel pixel-box">
@@ -670,23 +772,24 @@
         <li><span class="time">【00:00】</span><span>【순서 이름】</span></li>
       </ol>
     </section>
+    -->
 
-    <!-- 5. 문의 -->
+    <!-- 본문 신청하기 버튼(가운데): 중요도 때문에 문의보다 위에 둠 -->
+    <div class="page-cta">
+      <a class="btn" href="【구글폼 링크】" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>사전 신청 하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
+    </div>
+
+    <!-- 4. 문의 -->
     <section aria-labelledby="contact-title">
       <h2 id="contact-title" class="outline">문의</h2>
       <div class="panel pixel-box">
         <p>행사 관련 문의는 아래로 연락해 주세요.</p>
         <dl class="info" style="margin-top: 24px">
-          <div><dt class="label">부서</dt><dd>【 사업 전략실 · 홍보 마케팅파트 】</dd></div>
-          <div><dt class="label">이메일</dt><dd>【 seummkt@seumlaw.com 】</dd></div>
+          <div><dt class="label">부서</dt><dd>【 사업전략실 · 사업개발파트 】</dd></div>
+          <div><dt class="label">이메일</dt><dd>【 biz@seumlaw.com 】</dd></div>
         </dl>
       </div>
     </section>
-
-    <!-- 페이지 맨 아래 신청하기 버튼(가운데) -->
-    <div class="page-cta">
-      <a class="btn" href="【구글폼 링크】" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>신청하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -705,12 +808,12 @@
       <span><strong>팩스</strong> 02.562.3393</span> <span aria-hidden="true">|</span>
       <span><strong>사업자등록번호</strong> 113-86-62209</span>
     </p>
-    <p class="footer-notice">CES®는 미국소비자기술협회(CTA)의 등록 상표이며, 본 행사는 CTA가 주최하거나 후원하는 행사가 아닙니다.</p>
+    <p class="footer-notice">CES®는 미국소비자기술협회(CTA)의 등록 상표이며, 본 행사는 CTA가 주최하거나 후원하는 공식 행사가 아닙니다.</p>
     <p class="footer-copy">© 2026 법무법인 세움 <span aria-hidden="true">|</span> <a href="https://www.seumlaw.com/" target="_blank" rel="noopener">www.seumlaw.com<span class="visually-hidden"> (새 창에서 열림)</span></a></p>
   </footer>
 
   <!-- 모바일 하단 고정 신청하기 버튼(767px 이하에서만 보임) -->
-  <a class="btn cta-fixed" href="【구글폼 링크】" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>신청하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
+  <a class="btn cta-fixed" href="【구글폼 링크】" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>사전 신청 하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
 
   <script>
     // 모바일 하단 고정 신청하기 버튼(767px 이하에만 있음): 아래 두 조건을 모두 만족할 때만 보임
