@@ -3,25 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>2027 CES SEUM Dinner Networking Party — Coming Soon</title>
-  <meta name="description" content="법무법인 세움 2027 CES 디너 네트워킹 파티. 신청 양식이 곧 열립니다.">
+  <title>CES 2027 SEUM Dinner Networking Party</title>
+  <meta name="description" content="CES 2027 기간 라스베이거스에 모이는 한국 스타트업 · 기업 · 투자자 분들을 저녁 자리에 초대합니다.">
 
   <!-- 카카오톡·SNS 공유 미리보기: og:url, og:image는 공개 주소(GitHub Pages) 기준 -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="2027 CES SEUM Dinner Networking Party">
-  <meta property="og:description" content="Coming soon — 신청 양식이 곧 열립니다.">
+  <meta property="og:title" content="CES 2027 SEUM Dinner Networking Party">
+  <meta property="og:description" content="CES 2027 기간 라스베이거스에 모이는 한국 스타트업 · 기업 · 투자자 분들을 저녁 자리에 초대합니다.">
   <meta property="og:image" content="https://seumlaw.github.io/ces2027-networking-party/og-image.png">
   <meta property="og:url" content="https://seumlaw.github.io/ces2027-networking-party/">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
 
-  <!-- 서체를 다 받을 때까지 처음 등장 움직임을 멈춰 둠(아래 스크립트가 출발시킴).
-       JS가 꺼져 있으면 이 표시가 안 붙어서 바로 움직임 -->
-  <script>document.documentElement.classList.add('is-waiting');</script>
+  <!-- 첫 등장 연출을 보여 줄지 정함(화면이 그려지기 전에 실행). 방문할 때마다 연출이 나옴.
+       보여 주지 않는 경우: 움직임 줄이기 설정 / JS 꺼짐 -->
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) document.documentElement.classList.add('is-booting', 'is-waiting');
+    })();
+  </script>
 
-  <!-- 픽셀 서체: 모나(Mona, OFL 1.1) — 버전 2026.10.09 고정.
-       글자는 Mona10x12, 이모지는 Mona12의 픽셀 이모지 -->
+  <!-- 픽셀 서체: 모나(Mona, OFL 1.1) — 제목·버튼·숫자·이모지 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@2026.10.09/web/mona.css">
+  <!-- 본문 서체: Pretendard(세움 기본 서체, OFL 1.1) — 긴 한글 본문 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
   <style>
     :root {
@@ -32,51 +38,71 @@
       --white: #ffffff;
       --cyan: #00e5ff;
       --yellow: #ffff00;
-      --star: #ffd53d;
-      --pixel: "Mona10x12", "Mona12", "Courier New", monospace;
+      --pixel: "Mona10x12", "Mona12", "Pretendard", sans-serif;
+      --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --cta-h: 60px;               /* 신청하기 버튼 높이 */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body { height: 100%; }
-
     body {
-      min-height: 100%;
-      padding: env(safe-area-inset-top, 0px) 20px env(safe-area-inset-bottom, 0px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);   /* 내용이 화면 폭보다 넓어지지 않게(좁은 화면에서 밀림 방지) */
-      place-items: center;
-      overflow: hidden;
-      font-family: var(--pixel);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 26px;
       color: var(--white);
       background-color: var(--black);
-      /* 아래쪽 왼쪽 남색, 가운데 올리브, 오른쪽 청록이 은은하게 올라오는 밤하늘 */
-      background-image:
-        radial-gradient(60% 55% at 0% 100%, rgba(10, 12, 70, 0.95), transparent 70%),
-        radial-gradient(45% 45% at 50% 105%, rgba(70, 72, 25, 0.9), transparent 70%),
-        radial-gradient(55% 60% at 100% 100%, rgba(5, 70, 62, 0.95), transparent 70%),
-        radial-gradient(50% 40% at 50% 0%, rgba(0, 0, 0, 1), transparent);
+      word-break: keep-all;        /* 한글이 단어 중간에서 줄바꿈되지 않게 */
+      overflow-wrap: break-word;
+      /* 모바일: 하단 고정 버튼이 마지막 내용을 가리지 않게 버튼 높이 + 위아래 여백 + 테두리만큼 띄움 */
+      padding-bottom: calc(var(--cta-h) + 40px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* 픽셀 서체를 쓰는 곳은 글자를 부드럽게 만들지 않음(픽셀이 흐려지지 않게) */
+    .pixel, h1, h2, .btn, .label, .time {
+      font-family: var(--pixel);
       -webkit-font-smoothing: none;
       font-smooth: never;
     }
 
-    main {
+    /* ---------- 배경: 밤하늘(화면에 고정, 내용만 스크롤) ---------- */
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(60% 55% at 0% 100%, rgba(10, 12, 70, 0.95), transparent 70%),
+        radial-gradient(45% 45% at 50% 105%, rgba(70, 72, 25, 0.9), transparent 70%),
+        radial-gradient(55% 60% at 100% 100%, rgba(5, 70, 62, 0.95), transparent 70%);
+    }
+    /* 장식은 두 겹: 뒤(점)는 느리게, 앞(별·달·지구)은 빠르게 왼쪽으로 흐름(아래 스크립트가 1px 단위로 움직임).
+       스크립트가 같은 장식을 한 벌 더 오른쪽에 붙여서 끊김 없이 이어짐 */
+    .sky { overflow: hidden; }
+    .sky__layer { position: absolute; inset: 0; will-change: transform; }
+    .sky__set { position: absolute; inset: 0; }
+    .sky__set--copy { left: 100%; right: -100%; }
+    .sky__set > * { position: absolute; transform: translate(-50%, -50%); }
+    .dot { width: 8px; height: 8px; background: var(--white); }
+    .emoji { font-family: "Mona12", sans-serif; font-size: 24px; line-height: 1; }
+    .twinkle { animation: twinkle 2.4s steps(2, end) infinite; }
+    .twinkle--late { animation-delay: 1.2s; }
+    @keyframes twinkle { 50% { opacity: 0.25; } }
+
+    main, footer {
       position: relative;
       z-index: 1;
       width: min(100%, 960px);
-      padding-top: 40px;   /* 시안처럼 글 묶음을 화면 가운데보다 20px 아래에 */
-      text-align: center;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
-    /* ---------- 글자 외곽: 파란 그림자 → 검정 → 파랑 ----------
-       두께는 각 글자(.headline, .event)의 --s(그림자) --k(검정) --b(파랑)로 정함 */
+    /* ---------- 글자 외곽: 파란 그림자 → 검정 → 파랑 (커밍순과 같음) ----------
+       두께는 각 글자의 --s(그림자) --k(검정) --b(파랑)로 정함 */
     .outline {
       --r1: var(--k);
       --r2: calc(var(--k) + var(--b));
       text-shadow:
-        /* ① 파란 그림자: 오른쪽·아래로 --s만큼 */
         var(--s) var(--s) 0 var(--blue),
-        /* ② 검정 테두리: 글자와 그림자를 둘러 --k 두께(16방향) */
         calc(var(--r1) * 1) 0 0 var(--black),
         calc(var(--r1) * 0.924) calc(var(--r1) * 0.383) 0 var(--black),
         calc(var(--r1) * 0.707) calc(var(--r1) * 0.707) 0 var(--black),
@@ -109,7 +135,6 @@
         calc(var(--s) + var(--r1) * 0.383) calc(var(--s) + var(--r1) * -0.924) 0 var(--black),
         calc(var(--s) + var(--r1) * 0.707) calc(var(--s) + var(--r1) * -0.707) 0 var(--black),
         calc(var(--s) + var(--r1) * 0.924) calc(var(--s) + var(--r1) * -0.383) 0 var(--black),
-        /* ③ 파랑 테두리: 그 바깥 --b 두께(16방향, 모서리가 둥글게 나옴) */
         calc(var(--r2) * 1) 0 0 var(--blue),
         calc(var(--r2) * 0.924) calc(var(--r2) * 0.383) 0 var(--blue),
         calc(var(--r2) * 0.707) calc(var(--r2) * 0.707) 0 var(--blue),
@@ -144,281 +169,752 @@
         calc(var(--s) + var(--r2) * 0.924) calc(var(--s) + var(--r2) * -0.383) 0 var(--blue);
     }
 
-    .headline {
-      --s: 4px; --k: 3px; --b: 3px;   /* 외곽: 파란 그림자 / 검정 / 파랑 두께 */
-      font-weight: 700;
-      font-size: 96px;
-      line-height: 96px;
-      margin-top: 4px;                /* 시안 위치(가운데 y 137)에 맞춤. 아래 .event 여백에서 같은 만큼 뺌 */
-      letter-spacing: 9px;            /* 약 0.09em. 소수점 px이면 글자가 흐려져서 정수로 */
-      padding-left: 9px;              /* 자간 때문에 오른쪽으로 쏠리는 것 보정(자간과 같은 값) */
-      color: var(--green);
-    }
-
-    .event {
-      --s: 4px; --k: 3px; --b: 3px;
-      margin-top: 28px;
-      font-weight: 700;
-      font-size: 48px;
-      line-height: 62px;
-      letter-spacing: 2px;
-      padding-left: 2px;
-      color: var(--white);
-    }
-    .event span { display: inline-block; }
-    .event .year { display: block; }
-    .ces-c { color: var(--cyan); }
-    .ces-e { color: var(--yellow); }
-    .ces-s { color: var(--green); }
-
-    /* ---------- 진행 바 ---------- */
-    .progress {
-      --p: 60;                     /* 진행률(%) — 여기 한 곳만 바꾸면 바·숫자가 함께 바뀜(정수로) */
-      /* 바깥 608×48px = 안쪽 600×40px + 흰 테두리 4px.
-         테두리를 box-shadow 4방향으로 그려서 네 모서리가 4×4px씩 비어 보임 */
-      width: calc(min(100%, 608px) - 8px);
-      height: 40px;
-      margin: 45px auto 0;
-      overflow: hidden;            /* 100%일 때 깜빡이는 다음 칸이 테두리 밖으로 나가지 않게 */
+    /* ---------- 흰 픽셀 테두리 4px (커밍순 진행 바와 같은 방식, 네 모서리 4×4px 비움) ---------- */
+    .pixel-box {
       box-shadow:
         4px 0 0 var(--white), -4px 0 0 var(--white),
         0 4px 0 var(--white), 0 -4px 0 var(--white);
     }
-    .progress__fill {
-      width: calc(var(--p) * 1%);
-      height: 100%;
-      position: relative;
-      /* 0%에서 30칸(진행률 ÷ 30씩, 60%면 2%씩)으로 차오르되 점점 빨라짐:
-         첫 칸 약 0.19초 → 마지막 칸 약 0.04초. 칸마다 나타나는 시각은 아래 @keyframes fill에 적어 둠.
-         1.0초에 시작(퍼센트·로켓이 나타나는 순간 바로), 1.8초 동안. 다 차는 시각 2.8초 = 아래 깜빡임·로켓 시작 시간 */
-      animation: fill 1.8s step-end 1s both;
+
+    /* ---------- 1. 히어로 ---------- */
+    /* 히어로 높이: 화면 가득(주소창이 보이는 상태의 화면 높이 svh). svh를 모르는 브라우저는 앞 줄의 vh를 씀.
+       내용이 화면보다 길면(낮은 화면) 히어로가 내용만큼 늘어남(min-height).
+       두 구역으로 나눔: 위(.hero__main = 제목·날짜)는 남는 높이를 다 쓰고 그 안에서 세로 가운데,
+       아래(신청하기 버튼)는 ▼ 바로 위. 버튼이 흐름 안에 있어서 낮은 화면에서도 제목과 겹치지 않음.
+       위아래 여백 64px = ▼ 누르는 영역 48px + 내용과의 간격 16px */
+    .hero {
+      position: relative;          /* 첫 등장 진행 바(.boot)와 ▼를 히어로 안에 겹쳐 놓기 위해 */
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 36px;
+      padding: 64px 0;
+      text-align: center;
     }
-    /* 파란 채움(::before)은 계속 켜 두고, 그 바로 뒤에 1칸(::after, 1% = 600px 기준 6px)을 더 붙여 깜빡임.
-       채움이 줄었다 늘었다 하는 것처럼 보이지 않고 "다음 칸을 채우는 중"처럼 보이게 함 */
-    .progress__fill::before,
-    .progress__fill::after {
-      content: "";
+    .hero__main {
+      align-self: center;
+      display: grid;
+      gap: 36px;
+    }
+
+    /* ▼ 아래 내용 보기: RPG 대화창 표시. 4px 픽셀 7·5·3·1칸 = 28×16px, 흰색.
+       누르는 영역은 48×48px(그림은 그 가운데라 영역 아래 끝 + 16px에 그림 아래 끝).
+       모든 화면에서 그림 아래 끝이 히어로 맨 아래에서 16px 위 */
+    .more {
       position: absolute;
-      top: 0;
+      left: 50%;
       bottom: 0;
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      display: grid;
+      place-items: center;
+    }
+    .more svg {
+      display: block;
+      animation: more-bob 1s step-end infinite;   /* 0.5초 위 · 0.5초 아래(4px), 칸 단위로 툭툭 */
+    }
+    @keyframes more-bob { 50% { transform: translateY(4px); } }
+    .more.is-hidden { visibility: hidden; }        /* 40px 넘게 스크롤하면 숨김(탭 키로도 안 감) */
+    #about { scroll-margin-top: 24px; }            /* ▼를 누르면 제목 위로 24px 여유를 두고 멈춤 */
+    /* 행사 소개 위 간격: 히어로 아래 여백 64px + 32px = 96px(768px 이상 64 + 56 = 120px)
+       → ▼가 사라진 뒤 히어로 버튼 ~ 행사 소개 제목이 섹션 사이 간격과 같아짐 */
+    #about { margin-top: 32px; }
+    html { scroll-behavior: smooth; }
+    /* 히어로 제목 세 줄: 2027 CES / SEUM Dinner / Networking Party
+       외곽선 두께가 줄마다 달라서 .outline을 줄마다 따로 붙임 */
+    .hero h1 { font-weight: 700; }
+    .hero h1 > span { display: block; }
+
+    /* 1줄·3줄(2027 CES, Networking Party): 커밍순 행사명 값(600px 이하 24px, 외곽 2/2/2px) */
+    .hero__event {
+      --s: 2px; --k: 2px; --b: 2px;
+      font-size: 24px;
+      line-height: 28px;
+      letter-spacing: 1px;
+      padding-left: 1px;           /* 자간 때문에 오른쪽으로 쏠리는 것 보정 */
+      color: var(--white);
+    }
+
+    /* 2줄(SEUM Dinner): 커밍순 제목 COMING SOON과 같은 값(600px 이하 72px 두 줄, 외곽 3/2/2px) */
+    .hero__title {
+      --s: 3px; --k: 2px; --b: 2px;
+      margin: 4px 0;
+      font-size: 72px;
+      line-height: 76px;
+      letter-spacing: 6px;
+      padding-left: 6px;
+      color: var(--green);
+    }
+    .hero__title span { display: block; }   /* 600px 이하: SEUM / Dinner 두 줄 */
+    /* 마지막 줄 CES 2027: 위 Networking Party와 빈 줄 하나만큼 띄움(899px 이하 24px, 900px 이상 48px) */
+    .hero__year { margin-top: 24px; }
+    .ces-c { color: var(--cyan); }
+    .ces-e { color: var(--yellow); }
+    .ces-s { color: var(--green); }
+    .hero__meta {
+      font-family: "Mona12", var(--body);
+      font-size: 24px;
+      line-height: 36px;
+    }
+    /* 400px 이하(아이폰 미니 375px 등): 24px이면 끝의 】만 다음 줄로 떨어짐 → 글자를 줄이고 한 줄 고정.
+       22px로 하되 320px처럼 더 좁은 화면에서는 화면 폭에 맞춰 더 작아짐(넘쳐서 가로 스크롤 생기지 않게).
+       글자 줄 폭 ≈ 글자 크기 × 15(추정) → (화면 폭 − 좌우 여백 32px) ÷ 15.5로 상한 */
+    @media (max-width: 400px) {
+      .hero__meta { font-size: min(22px, calc((100vw - 32px) / 15.5)); white-space: nowrap; }
+    }
+    .hero .btn { justify-self: center; }   /* 모든 화면에서 ▼ 위 가운데에 신청하기 버튼 */
+
+    /* ---------- 섹션 공통 ---------- */
+    section + section { margin-top: 96px; }
+    h2 {
+      --s: 2px; --k: 2px; --b: 2px;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 36px;
+      letter-spacing: 1px;
+      color: var(--green);
+      margin-bottom: 24px;
+      text-align: center;          /* 섹션 제목 가운데 정렬 */
+    }
+    .panel {
+      margin: 4px;                 /* 흰 테두리(바깥 4px)가 잘리지 않게 */
+      padding: 24px 20px;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    /* 행사 소개: 본문 가운데 정렬 */
+    .about-text { text-align: center; }
+    /* 행사 소개 아래 안내 한 줄: 본문보다 연하고 작게(본문 16px → 14px, 768px 이상 18px → 16px) */
+    .about-note {
+      margin-top: 24px;            /* 빈 줄 하나만큼 띄움 */
+      font-size: 14px;
+      line-height: 22px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    @media (min-width: 768px) {
+      .about-note { font-size: 16px; line-height: 26px; }
+    }
+
+    /* 일시·장소, 문의: 항목 이름 + 값 */
+    .info { display: grid; gap: 16px; }
+    .info div { display: grid; gap: 4px; }
+    .label {
+      font-size: 24px;
+      line-height: 24px;
+      color: var(--cyan);
+    }
+
+    /* 프로그램: 시간 + 순서 */
+    .program { list-style: none; display: grid; gap: 16px; }
+    .program li { display: grid; gap: 4px; }
+    .time {
+      font-family: "Mona12", var(--body);
+      font-size: 24px;
+      line-height: 24px;
+      color: var(--yellow);
+    }
+
+    /* 추후 공개 예정: 10칸 로딩바(1칸 = 10%, 지금 6칸 채움 = 60%). 다음 칸만 1초 간격으로 깜빡임.
+       퍼센트를 바꿀 때는 HTML의 숫자와 is-on 칸 수를 같이 바꾸세요.
+       바 틀은 첫 등장 진행 바(.boot__bar)와 같은 흰 픽셀 테두리 4px, 채움 색도 같은 파랑.
+       칸 높이: 600px 이하 16px, 601px 이상 28px, 900px 이상 40px(첫 등장 바와 같은 값) */
+    .coming {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+    .coming__head {
+      display: flex;
+      justify-content: space-between;
+      width: min(calc(100% - 8px), 600px);
+      font-family: "Mona12", sans-serif;
+      font-size: 18px;
+      line-height: 18px;
+      color: var(--white);
+      -webkit-font-smoothing: none;
+    }
+    .coming__bar {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      width: min(calc(100% - 8px), 600px);
+      height: 16px;
+      margin: 4px 0;               /* 흰 테두리(바깥 4px) 자리 */
+      box-shadow:
+        4px 0 0 var(--white), -4px 0 0 var(--white),
+        0 4px 0 var(--white), 0 -4px 0 var(--white);
+    }
+    .coming__bar .is-on,
+    .coming__bar .is-next { background: var(--blue); }
+    .coming__bar .is-next { animation: coming-blink 1s step-end infinite; }
+    @keyframes coming-blink { 50% { opacity: 0; } }
+    .coming__text {
+      font-family: var(--pixel);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 24px;
+      color: var(--yellow);
+      -webkit-font-smoothing: none;
+    }
+
+    /* 본문 신청하기 버튼(일시·장소·프로그램과 문의 사이): 가운데 정렬.
+       위 간격은 좁게(40px, 768px 이상 48px) → 일시·장소·프로그램의 마무리 행동처럼 붙여 보이게.
+       아래 간격(문의까지)은 섹션 사이 간격과 같게(96px, 768px 이상 120px) */
+    .page-cta {
+      margin: 40px 0 96px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ---------- 신청하기 버튼 ---------- */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--cta-h);
+      padding: 0 32px;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 24px;
+      letter-spacing: 1px;
+      color: var(--white);
       background: var(--blue);
+      text-decoration: none;
+      /* 흰 테두리 4px + 아래 받침 4px(아래쪽만 총 8px). 네 모서리는 4×4px씩 비움 */
+      box-shadow:
+        4px 0 0 var(--white), -4px 0 0 var(--white), 0 -4px 0 var(--white),
+        4px 4px 0 var(--white), -4px 4px 0 var(--white), 0 8px 0 var(--white);
     }
-    .progress__fill::before {
-      left: 0;
-      right: 0;
+    /* 눌림: 버튼이 4px 아래로 내려가고 받침이 없어짐(아래 끝 위치는 그대로라 눌린 것처럼 보임).
+       부드럽게 움직이지 않고 한 번에 툭 */
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        4px 0 0 var(--white), -4px 0 0 var(--white),
+        0 4px 0 var(--white), 0 -4px 0 var(--white);
     }
-    .progress__fill::after {
-      left: 100%;
-      /* 1% 폭, 단 최소 6px(모바일에서 너무 얇지 않게). 정수 px로 반올림 */
-      width: max(6px, calc(100% / var(--p)));
-      width: max(6px, round(nearest, calc(100% / var(--p)), 1px));
-      opacity: 0;                                   /* 바가 다 차기 전에는 숨김 */
-      /* 바가 다 찬 뒤(2.8초) 0.5초 꺼진 채 쉬었다가 0.5초 켜짐 → 반복(1초 박자).
-         속도는 1s를 바꾸면 됨 */
-      animation: blink-cell 1s step-end 2.8s infinite;
+    @media (hover: hover) {        /* 마우스가 있는 기기에서만: 올리면 눌림(휴대폰은 누를 때만) */
+      .btn:hover {
+        transform: translateY(4px);
+        box-shadow:
+          4px 0 0 var(--white), -4px 0 0 var(--white),
+          0 4px 0 var(--white), 0 -4px 0 var(--white);
+      }
     }
-    @keyframes blink-cell { 50% { opacity: 1; } }   /* 앞 절반 꺼짐, 뒤 절반 켜짐 */
-    /* 점점 빨라지는 채움: k번째 칸이 나타나는 시각 = (k ÷ 30)^(2/3) × 100%.
-       step-end라 각 칸은 다음 시각까지 그대로 있다가 툭 바뀜(칸 단위 픽셀 느낌 유지).
-       폭은 진행률(--p) 기준 비율이라 --p를 바꿔도 이 표는 고칠 필요 없음 */
-    @keyframes fill {
-      0%    { width: 0; }
-      10.4% { width: calc(var(--p) * 1 / 30 * 1%); }
-      16.4% { width: calc(var(--p) * 2 / 30 * 1%); }
-      21.5% { width: calc(var(--p) * 3 / 30 * 1%); }
-      26.1% { width: calc(var(--p) * 4 / 30 * 1%); }
-      30.3% { width: calc(var(--p) * 5 / 30 * 1%); }
-      34.2% { width: calc(var(--p) * 6 / 30 * 1%); }
-      37.9% { width: calc(var(--p) * 7 / 30 * 1%); }
-      41.4% { width: calc(var(--p) * 8 / 30 * 1%); }
-      44.8% { width: calc(var(--p) * 9 / 30 * 1%); }
-      48.1% { width: calc(var(--p) * 10 / 30 * 1%); }
-      51.2% { width: calc(var(--p) * 11 / 30 * 1%); }
-      54.3% { width: calc(var(--p) * 12 / 30 * 1%); }
-      57.3% { width: calc(var(--p) * 13 / 30 * 1%); }
-      60.2% { width: calc(var(--p) * 14 / 30 * 1%); }
-      63.0% { width: calc(var(--p) * 15 / 30 * 1%); }
-      65.8% { width: calc(var(--p) * 16 / 30 * 1%); }
-      68.5% { width: calc(var(--p) * 17 / 30 * 1%); }
-      71.1% { width: calc(var(--p) * 18 / 30 * 1%); }
-      73.7% { width: calc(var(--p) * 19 / 30 * 1%); }
-      76.3% { width: calc(var(--p) * 20 / 30 * 1%); }
-      78.8% { width: calc(var(--p) * 21 / 30 * 1%); }
-      81.3% { width: calc(var(--p) * 22 / 30 * 1%); }
-      83.8% { width: calc(var(--p) * 23 / 30 * 1%); }
-      86.2% { width: calc(var(--p) * 24 / 30 * 1%); }
-      88.6% { width: calc(var(--p) * 25 / 30 * 1%); }
-      90.9% { width: calc(var(--p) * 26 / 30 * 1%); }
-      93.2% { width: calc(var(--p) * 27 / 30 * 1%); }
-      95.5% { width: calc(var(--p) * 28 / 30 * 1%); }
-      97.8% { width: calc(var(--p) * 29 / 30 * 1%); }
-      100%  { width: calc(var(--p) * 1%); }
+    .btn:hover { color: var(--yellow); }
+    /* 키보드 포커스: 노랑 4px, 흰 테두리 바깥으로 4px 띄움 */
+    a:focus-visible {
+      outline: 4px solid var(--yellow);
+      outline-offset: 8px;
     }
+    .btn:focus-visible { color: var(--yellow); }
+    /* 버튼 로켓: "신청하기" 좌우에 하나씩, 글자와 8px(두 로켓 모두 원래 이모지 방향). 버튼이 눌리면 함께 4px 내려감 */
+    .btn { white-space: nowrap; }               /* 버튼 글자가 줄바꿈되지 않게 */
+    .btn .rocket { margin-left: 8px; }          /* 오른쪽 로켓 */
+    .btn .rocket--lead { margin-left: 0; margin-right: 8px; }   /* 왼쪽 로켓 */
+    /* 버튼 로켓 흔들림: 커밍순 로켓과 같은 값(1.2초에 한 번, steps(2)로 위 2px ↔ 아래 2px 두 칸).
+       커밍순과 달리 시작 시간 0초. 좌우 로켓이 같은 순간에 시작해 같은 박자로 움직임.
+       회전(transform: rotate)과 부딪치지 않게 위아래 이동은 translate 속성으로 */
+    .btn .rocket { animation: rocket-bob 1.2s steps(2, end) infinite; }
+    @keyframes rocket-bob {
+      from { translate: 0 -2px; }
+      to   { translate: 0 6px; }      /* steps(2)라 실제로는 -2px, +2px 두 칸만 보임 */
+    }
+    .btn:active .rocket { animation-play-state: paused; }   /* 누르는 동안은 그 자리에 멈춤 */
 
-    .percent {
-      font-family: "Mona12", sans-serif;
-      margin-top: 27px;
-      font-size: 40px;                /* 시안 값(12의 배수 아님) */
-      line-height: 40px;
+    /* ---------- 로켓(한 곳에서 관리) ----------
+       버튼 3곳과 첫 등장 진행 바의 로켓이 모두 이 규칙을 씀. HTML에는 <span class="rocket" aria-hidden="true"></span>만 둠.
+       PNG로 바꿀 때: 아래 .rocket::before의 content 줄을 지우고
+         .rocket { background: url(assets/rocket.png) center / contain no-repeat; }  를 넣으면 됨.
+       오른쪽을 향한 PNG면 진행 바 로켓의 --rocket-turn을 0deg로 바꿈 */
+    .rocket {
+      --rocket-size: 24px;         /* 크기(12의 배수) */
+      --rocket-turn: 0deg;         /* 회전 */
+      display: inline-block;
+      flex: none;
+      width: var(--rocket-size);
+      height: var(--rocket-size);
+      font-family: "Mona12", sans-serif;   /* 모나 픽셀 이모지 */
+      font-weight: 400;
+      font-size: var(--rocket-size);
+      line-height: var(--rocket-size);
+      letter-spacing: 0;
+      text-align: center;
+      -webkit-font-smoothing: none;
+      transform: rotate(var(--rocket-turn));
     }
-    .percent .rocket {
-      display: inline-block;       /* 위아래로 움직이려면 필요 */
-      margin-left: 0.25em;
-      font-family: "Mona12", sans-serif;
-      /* 바가 다 찬 뒤(2.8초)부터 위아래 2px씩 두 칸으로 흔들림, 1.2초에 한 번 */
-      animation: bob 1.2s steps(2, end) 2.8s infinite;
+    .rocket::before { content: "🚀"; }
+
+    /* 모바일 하단 고정 버튼 */
+    .cta-fixed {
+      position: fixed;
+      z-index: 10;
+      left: 20px;                  /* 16px 여백 + 흰 테두리 4px */
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     }
-    /* 퍼센트 글자: 바가 다 찬 뒤(1.0초 + 1.8초 = 2.8초)부터 0.5초 켜짐/0.5초 꺼짐을 계속 반복.
-       속도는 1s(한 번 켜졌다 꺼지는 시간)를 바꾸면 됨. 바의 깜빡이는 칸과 같은 박자 */
-    .percent .value { animation: blink 1s step-end 2.8s infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    @keyframes bob {
-      from { transform: translateY(-2px); }
-      to   { transform: translateY(6px); }   /* steps(2)라 실제로는 -2px, +2px 두 칸만 보임 */
+    /* 맨 아래 신청하기 버튼이 화면에 보이는 동안은 숨김(버튼 두 개가 같이 보이지 않게). 숨긴 동안 탭 키로도 안 감 */
+    .cta-fixed.is-hidden { visibility: hidden; }
+
+    /* ---------- 꼬리말(세움 정보) ----------
+       폭 960px·배경 별 위에 보이기는 위의 "main, footer" 규칙을 그대로 씀.
+       간격 규칙(.footer-name 등)은 ".site-footer p"보다 우선하도록 앞에 .site-footer를 붙임 */
+    .site-footer {
+      margin-top: 96px;
+      padding: 0 16px 48px;        /* 위 간격은 margin-top 96px만(늘리지 않음) */
+      font-family: "Pretendard", sans-serif;
+      font-size: 14px;
+      line-height: 24px;           /* 정수 px(1.7배 = 23.8px 대신) */
+      color: #b3b3b3;
+      text-align: center;
     }
-
-    /* ---------- 배경 장식 ---------- */
-    .sky { position: fixed; inset: 0; pointer-events: none; }
-    .sky > * { position: absolute; transform: translate(-50%, -50%); }
-
-    .dot { width: 8px; height: 8px; background: var(--white); }
-    .emoji { font-family: "Mona12", sans-serif; font-size: 24px; line-height: 1; }
-
-    .twinkle { animation: twinkle 2.4s steps(2, end) infinite; }
-    .twinkle--late { animation-delay: 1.2s; }
-    @keyframes twinkle { 50% { opacity: 0.25; } }
-
-    /* ---------- 처음 열 때 순서대로 "뿅" 등장 (서서히 밝아지지 않고 바로 켜짐) ---------- */
-    /* 제목 0초(혼자 0.4초 떠 있음) → 행사명 0.4초 → 진행 바 0.7초 → 10%·로켓 1.0초. 그 뒤 간격은 0.3s씩
-       (바꾸면 위의 진행 바 차오르기·깜빡임·로켓 시작 시간도 같은 만큼 옮길 것) */
-    /* 길이 0초: 시작 시간이 되는 순간 바로 켜짐.
-       (1ms 같은 아주 짧은 길이는 브라우저 소수점 오차로 꺼진 채 멈출 수 있어서 0초로 씀) */
-    .intro { animation: appear 0s both; }
-    .intro--2 { animation-delay: 0.4s; }
-    .intro--3 { animation-delay: 0.7s; }
-    .intro--4 { animation-delay: 1s; }
-    @keyframes appear { from { opacity: 0; } }
-
-    /* 서체를 받는 동안은 시계를 멈춰 둠(안 보이는 상태로 대기) → 서체가 오면 위 순서대로 출발 */
-    .is-waiting .intro,
-    .is-waiting .progress__fill,
-    .is-waiting .progress__fill::after,
-    .is-waiting .percent .rocket,
-    .is-waiting .percent .value { animation-play-state: paused; }
-    .is-waiting .intro { opacity: 0; }   /* 기다리는 동안 확실히 숨김(제목은 시작 시간 0초라 멈춰 있어도 켜지기 때문) */
-
-    /* 움직임 줄이기 설정이면 모든 움직임을 끄고 처음부터 완성된 화면을 보여줌 */
-    @media (prefers-reduced-motion: reduce) {
-      .twinkle, .intro, .progress__fill, .progress__fill::after, .percent .rocket, .percent .value { animation: none; }
-    }
-
-    /* 태블릿: 시안의 약 0.75배. 외곽 두께는 비율대로 줄이되 최소 2px */
-    @media (max-width: 899px) {
-      main { padding-top: 30px; }
-      .headline { --s: 3px; --k: 2px; --b: 2px; margin-top: 0; font-size: 72px; line-height: 72px; letter-spacing: 6px; padding-left: 6px; }
-      .event { --s: 3px; --k: 2px; --b: 2px; margin-top: 24px; font-size: 36px; line-height: 46px; }
-      .progress { height: 28px; margin-top: 35px; }   /* 바깥 높이 36px */
-      .percent { margin-top: 19px; font-size: 36px; line-height: 36px; }
-    }
-    /* 모바일: 제목·행사명을 여러 줄로, 화면 가장자리 장식은 일부 숨김 */
-    @media (max-width: 600px) {
-      main { padding-top: 0; }
-      .headline { line-height: 80px; }
-      .event { --s: 2px; --k: 2px; --b: 2px; font-size: 24px; line-height: 32px; letter-spacing: 1px; padding-left: 1px; }
-      .progress { height: 16px; margin-top: 28px; }   /* 바깥 높이 24px */
-      .percent { margin-top: 16px; font-size: 24px; line-height: 24px; }
-      .headline span { display: block; }
-      .event .name { display: block; }
-      .hide-sm { display: none; }
-    }
+    .site-footer p,
+    .site-footer address { margin: 0 0 4px; font-style: normal; }
+    .site-footer span { white-space: nowrap; }   /* 항목 중간에서 줄이 끊기지 않게 */
+    .site-footer address span { display: inline-block; margin: 0 4px; }
+    .site-footer a { color: inherit; text-decoration: underline; }
+    .site-footer .footer-name { color: #ffffff; font-weight: 600; margin-bottom: 8px; }
+    .site-footer .footer-notice { margin-top: 16px; font-size: 12px; }
+    .site-footer .footer-copy { margin-top: 8px; }
+    .site-footer .footer-copy a { color: #FFFFFF; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; }
+    .site-footer .footer-copy a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .visually-hidden {
       position: absolute; width: 1px; height: 1px; overflow: hidden;
       clip: rect(0 0 0 0); white-space: nowrap;
     }
+
+    /* ---------- 첫 등장 연출 (처음 방문할 때 한 번) ----------
+       서체를 받으면 출발(최대 1.5초 대기, 기다리는 동안은 별만 보임)
+       0 – 1.0초 진행 바 0% → 100%(1%씩 칸 단위). 바 아래 로켓이 왼쪽 끝에서 오른쪽 끝까지 함께 이동, 1.0초에 사라짐
+       1.0 – 2.2초 READY! 두 번 깜빡임(0.3초 켜짐 · 0.3초 꺼짐 × 2)
+       2.2초 바·READY! 사라짐 → 제목 2.2 / 2.5 / 2.8초 → 날짜·버튼 3.1초
+       시간은 0s 길이 애니메이션 + 시작 시간(delay)으로 맞춤(0s는 소수점 오차로 꺼진 채 멈추지 않음) */
+    .boot { display: none; }
+    .is-booting .boot {
+      position: absolute;
+      inset: 0;
+      padding: inherit;            /* 히어로와 같은 여백 → 제목과 같은 가운데(모바일은 고정 버튼 위 영역의 가운데) */
+      z-index: 2;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      pointer-events: none;
+      animation: boot-hide 0s 2.2s forwards;
+    }
+    @keyframes boot-hide { to { visibility: hidden; } }
+
+    /* 진행 바: 커밍순과 같음(흰 테두리 4px, 네 모서리 4×4px 비움). 바깥 높이 24px(600px 이하) */
+    .boot__bar {
+      position: relative;          /* 바 아래 로켓(.boot__rocket)의 기준 */
+      width: min(calc(100% - 8px), 600px);
+      height: 16px;
+      box-shadow:
+        4px 0 0 var(--white), -4px 0 0 var(--white),
+        0 4px 0 var(--white), 0 -4px 0 var(--white);
+    }
+    .boot__fill {
+      width: 100%;
+      height: 100%;
+      background: var(--blue);
+      animation: boot-fill 1s steps(100, end) both;  /* 0%에서 1%씩 100칸(커밍순은 10%에서 출발) */
+    }
+    @keyframes boot-fill { from { width: 0; } }
+
+    /* 바 아래 로켓: 흰 테두리 4px 아래로 8px 띄움(위 = 바 높이 + 12px).
+       채움과 같은 1초·같은 100칸으로 왼쪽 끝 → 오른쪽 끝(바 폭 − 로켓 크기)까지 이동. 1.0초(100%)에 사라짐 */
+    .boot__rocket {
+      --rocket-turn: 45deg;        /* 수평으로 오른쪽을 향하게 */
+      position: absolute;
+      left: 0;
+      top: calc(100% + 12px);
+      animation:
+        boot-rocket 1s steps(100, end) both,
+        boot-rocket-hide 0s 1s forwards;
+    }
+    @keyframes boot-rocket { from { left: 0; } to { left: calc(100% - var(--rocket-size)); } }
+    @keyframes boot-rocket-hide { to { visibility: hidden; } }
+
+    /* 바 아래 글자 줄: 로켓 줄 아래에 둠(겹치지 않게).
+       위 간격 = 흰 테두리 4 + 8 + 로켓 크기 + 8 → 899px 이하 44px, 900px 이상 56px
+       퍼센트 숫자(0 – 1.0초)와 READY!(1.0초부터)가 같은 자리를 번갈아 씀 */
+    .boot__label {
+      display: grid;
+      justify-items: center;
+      margin-top: 44px;
+    }
+    .boot__label > * { grid-area: 1 / 1; }
+
+    /* 퍼센트 숫자: 커밍순과 같은 Mona12 Regular, 흰색. 크기는 READY!와 같음(600px 이하 24px).
+       숫자는 스크립트가 채움 폭을 읽어 0 → 100으로 올림. 100%가 되는 1.0초에 사라짐 */
+    .boot__num {
+      font-family: "Mona12", sans-serif;
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 24px;
+      color: var(--white);
+      -webkit-font-smoothing: none;
+      animation: boot-num-hide 0s 1s forwards;
+    }
+    @keyframes boot-num-hide { to { visibility: hidden; } }
+
+    /* READY!: 숫자가 사라진 자리에 뜸(600px 이하 24px) */
+    .boot__ready {
+      font-family: var(--pixel);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 24px;
+      color: var(--green);
+      -webkit-font-smoothing: none;
+      opacity: 0;
+      animation: ready-blink 0.6s step-end 1s 2;
+    }
+    @keyframes ready-blink { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* 바가 사라진 뒤 제목 세 줄 → 날짜 차례로 등장 */
+    .is-booting .boot-1 { animation: appear 0s 2.2s both; }
+    .is-booting .boot-2 { animation: appear 0s 2.5s both; }
+    .is-booting .boot-3 { animation: appear 0s 2.8s both; }
+    .is-booting .boot-4 { animation: appear 0s 3.1s both; }
+    @keyframes appear { from { opacity: 0; } }
+    /* 버튼은 안 보이는 동안 누르거나 탭 키로 가지 않게 visibility로 숨김 */
+    .is-booting .boot-btn,
+    .is-booting .cta-fixed { animation: appear-v 0s 3.1s both; }
+    @keyframes appear-v { from { visibility: hidden; } }
+
+    /* 서체를 받는 동안은 시계를 멈추고 진행 바도 숨김 */
+    .is-waiting .boot { opacity: 0; }
+    .is-waiting .boot,
+    .is-waiting .boot__fill,
+    .is-waiting .boot__rocket,
+    .is-waiting .boot__num,
+    .is-waiting .boot__ready,
+    .is-waiting .boot-1, .is-waiting .boot-2, .is-waiting .boot-3, .is-waiting .boot-4,
+    .is-waiting .boot-btn, .is-waiting .cta-fixed { animation-play-state: paused; }
+
+    /* ---------- 601px 이상: 행사명 36px, SEUM Dinner 72px 한 줄 (커밍순 899px 이하 값) ---------- */
+    @media (min-width: 601px) {
+      .hero__event {
+        --s: 3px; --k: 2px; --b: 2px;
+        font-size: 36px;
+        line-height: 40px;
+        letter-spacing: 2px;
+        padding-left: 2px;
+      }
+      .hero__title { margin: 4px 0; line-height: 72px; }
+      .hero__title span { display: inline; }
+      .boot__bar { height: 28px; }                 /* 바깥 높이 36px */
+      .boot__num, .boot__ready { font-size: 36px; line-height: 36px; }
+      .coming__bar { height: 28px; }
+    }
+
+    /* ---------- 768px 이상(태블릿): 고정 버튼 없앰, 글자 키움 ---------- */
+    @media (min-width: 768px) {
+      body { font-size: 18px; line-height: 30px; padding-bottom: 0; }
+      main, footer { padding: 0 32px; }
+      .cta-fixed { display: none; }
+      .page-cta { margin: 48px 0 120px; }
+      #about { margin-top: 56px; }
+      section + section { margin-top: 120px; }
+      h2 {
+        --s: 3px; --k: 2px; --b: 2px;
+        font-size: 36px;
+        line-height: 48px;
+        letter-spacing: 2px;
+        margin-bottom: 36px;
+      }
+      .panel { padding: 36px 40px; }
+      .info div, .program li {
+        grid-template-columns: 192px 1fr;
+        gap: 24px;
+        align-items: baseline;
+      }
+      .info, .program { gap: 24px; }
+    }
+
+    /* ---------- 900px 이상: 행사명 48px, SEUM Dinner 96px (커밍순 시안 값) ---------- */
+    @media (min-width: 900px) {
+      .hero__event {
+        --s: 4px; --k: 3px; --b: 3px;
+        font-size: 48px;
+        line-height: 52px;
+      }
+      .hero__title {
+        --s: 4px; --k: 3px; --b: 3px;
+        margin: 8px 0;
+        font-size: 96px;
+        line-height: 96px;
+        letter-spacing: 9px;
+        padding-left: 9px;
+      }
+      .hero__year { margin-top: 48px; }
+      .boot__bar { height: 40px; }                 /* 바깥 높이 48px(시안 값) */
+      .boot__rocket { --rocket-size: 36px; }       /* 진행 바 로켓: 899px 이하 24px, 900px 이상 36px */
+      .boot__label { margin-top: 56px; }          /* 로켓이 36px라 4 + 8 + 36 + 8 */
+      .boot__num, .boot__ready { font-size: 40px; line-height: 40px; }   /* 시안 값(12의 배수 아님) */
+      .coming__bar { height: 40px; }
+      .coming { gap: 24px; }
+      .coming__head { font-size: 24px; line-height: 24px; }   /* 추후 공개 예정은 모든 화면 24px */
+    }
+
+    /* 움직임 줄이기 설정이면 별 반짝임·첫 등장 연출을 끄고 완성된 화면만 보여 줌
+       (배경 흐름은 스크립트가 이 설정을 보고 아예 시작하지 않음. 버튼 눌림은 남김) */
+    @media (prefers-reduced-motion: reduce) {
+      .twinkle { animation: none; }
+      .boot { display: none !important; }
+      .boot__rocket { display: none; }            /* 진행 바 로켓도 안 보임 */
+      .btn .rocket { animation: none; }           /* 버튼 로켓은 흔들지 않고 제자리 */
+      .boot-1, .boot-2, .boot-3, .boot-4, .boot-btn, .cta-fixed { animation: none !important; }
+      .more svg { animation: none; }              /* ▼는 튀지 않고 그냥 보임 */
+      .coming__bar .is-next { animation: none; background: none; }   /* 로딩바는 채운 칸에 멈춰 있음 */
+      html { scroll-behavior: auto; }             /* ▼를 누르면 미끄러지지 않고 바로 이동 */
+    }
   </style>
 </head>
 <body>
 
-  <!-- 배경 장식 (위치는 960×540 시안 기준 %) -->
+  <!-- 배경 장식 (위치는 화면 기준 %). 뒤 겹 = 점(느리게), 앞 겹 = 별·달·지구(빠르게) -->
   <div class="sky" aria-hidden="true">
-    <i class="dot" style="left:6.8%;  top:22.2%"></i>
-    <i class="dot twinkle" style="left:92.4%; top:12.6%"></i>
-    <i class="dot hide-sm" style="left:21.9%; top:45.4%"></i>
-    <i class="dot twinkle twinkle--late" style="left:86.5%; top:75.6%"></i>
-    <i class="dot" style="left:5.5%;  top:86.3%"></i>
-
-    <span class="emoji twinkle" style="left:10.5%; top:40.6%">⭐</span>
-    <span class="emoji" style="left:82.8%; top:90.2%">⭐</span>
-    <span class="emoji twinkle twinkle--late" style="left:93.4%; top:44.1%">🌟</span>
-    <span class="emoji twinkle" style="left:14.9%; top:90.7%">🌟</span>
-
-    <span class="emoji hide-sm" style="left:7.6%; top:69.6%">🌕</span>
-    <span class="emoji" style="left:93.9%; top:80.4%">🌍</span>
+    <div class="sky__layer sky__layer--back">
+      <div class="sky__set">
+        <i class="dot" style="left:6.8%;  top:22.2%"></i>
+        <i class="dot twinkle" style="left:92.4%; top:12.6%"></i>
+        <i class="dot" style="left:30%; top:6%"></i>
+        <i class="dot twinkle twinkle--late" style="left:86.5%; top:75.6%"></i>
+        <i class="dot" style="left:5.5%;  top:86.3%"></i>
+      </div>
+    </div>
+    <div class="sky__layer sky__layer--front">
+      <div class="sky__set">
+        <span class="emoji twinkle" style="left:10.5%; top:40.6%">⭐</span>
+        <span class="emoji twinkle twinkle--late" style="left:93.4%; top:44.1%">🌟</span>
+        <span class="emoji" style="left:7.6%; top:69.6%">🌕</span>
+        <span class="emoji" style="left:93.9%; top:80.4%">🌍</span>
+      </div>
+    </div>
   </div>
 
   <main>
-    <h1 class="headline outline intro"><span>COMING</span> <span>SOON</span></h1>
+    <!-- 1. 히어로 -->
+    <header class="hero">
+      <!-- 첫 등장 진행 바 (처음 방문할 때만 보임) -->
+      <div class="boot" aria-hidden="true">
+        <div class="boot__bar"><div class="boot__fill"></div><span class="rocket boot__rocket" aria-hidden="true"></span></div>
+        <div class="boot__label">
+          <p class="boot__num"><span class="boot__count">0</span>%</p>
+          <p class="boot__ready">READY!</p>
+        </div>
+      </div>
 
-    <p class="event outline intro intro--2">
-      <span class="name">SEUM Dinner</span> <span class="name">Networking Party</span>
-      <span class="year"><span class="ces-c">C</span><span class="ces-e">E</span><span class="ces-s">S</span> 2027</span>
-    </p>
+      <!-- 위 구역: 제목·날짜(남는 높이의 세로 가운데) -->
+      <div class="hero__main">
+        <h1>
+          <span class="hero__title outline boot-1"><span>SEUM</span> <span>Dinner</span></span>
+          <span class="hero__event outline boot-2">Networking Party</span>
+          <span class="hero__event hero__year outline boot-3"><span class="ces-c">C</span><span class="ces-e">E</span><span class="ces-s">S</span> 2027</span>
+        </h1>
+        <p class="hero__meta boot-4">【 Las Vegas, January, 2027 】</p>
+      </div>
+      <!-- 아래 구역: 신청하기 버튼(▼ 바로 위) -->
+      <a class="btn boot-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf9Ht6-6KkRQTj_CCrGhcUHIHpdpU0vH4mdWDdlfu-hPxTFQw/viewform" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>사전 신청 하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
 
-    <!-- 진행률은 CSS의 --p 값만 바꾸세요. 아래 60은 스크립트가 꺼졌을 때만 쓰이는 예비값 -->
-    <div class="progress intro intro--3" role="progressbar" aria-label="신청 페이지 준비 중" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
-      <div class="progress__fill"></div>
+      <!-- ▼ 아래 내용 보기(신청하기 버튼과 함께 등장) -->
+      <a class="more boot-btn" href="#about" aria-label="아래 내용 보기">
+        <svg width="28" height="16" viewBox="0 0 7 4" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+          <path fill="#ffffff" d="M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- 2. 행사 소개 -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="outline">행사 소개</h2>
+      <div class="panel pixel-box about-text">
+        <p>CES 2027 기간 라스베이거스에 모이는 한국 스타트업 · 기업 · 투자자 분들을 저녁 자리에 초대합니다.<br>
+          법무법인 세움은 2012년부터 스타트업의 설립부터 투자, M&A, IPO까지 함께해 왔습니다.<br>
+          <br>
+          낯선 도시에서 같은 고민을 가진 분들을 만나는 하루 저녁,<br> 
+          편하게 식사하며 이야기 나눠 보세요.
+        </p>
+        <p class="about-note">* 사전 신청자에 한해 확정 후 개별 안내드립니다.</p>
+      </div>
+    </section>
+
+    <!-- 3. 일시·장소·프로그램 (추후 공개 전)
+         공개할 때는 이 섹션을 지우고, 아래 주석 속 원래 섹션 두 개의 주석을 풀면 됩니다. -->
+    <section aria-labelledby="info-title">
+      <h2 id="info-title" class="outline">일시 · 장소 · 프로그램</h2>
+      <div class="coming panel pixel-box">
+        <div class="coming__head" aria-hidden="true"><span>LOADING...</span><span>60%</span></div>
+        <div class="coming__bar" aria-hidden="true">
+          <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-next"></i><i></i><i></i><i></i>
+        </div>
+        <p class="coming__text">추후 공개 예정</p>
+      </div>
+    </section>
+
+    <!-- [보관] 3. 일시·장소
+    <section aria-labelledby="when-title">
+      <h2 id="when-title" class="outline">일시 · 장소</h2>
+      <dl class="info panel pixel-box">
+        <div><dt class="label">일시</dt><dd>【 2027. 1. 10.(일) 오후 7시 30분 】</dd></div>
+        <div><dt class="label">장소</dt><dd>【 Gen Korean BBQ 】</dd></div>
+        <div><dt class="label">주소</dt><dd>【 3663 S Las Vegas Blvd suite 580 Las Vegas, NV 89109-4345 】</dd></div>
+      </dl>
+    </section>
+    -->
+
+    <!-- [보관] 4. 프로그램 (줄 수는 원고에 맞춰 늘리거나 줄이세요)
+    <section aria-labelledby="program-title">
+      <h2 id="program-title" class="outline">프로그램</h2>
+      <ol class="program panel pixel-box">
+        <li><span class="time">【00:00】</span><span>【순서 이름】</span></li>
+        <li><span class="time">【00:00】</span><span>【순서 이름】</span></li>
+        <li><span class="time">【00:00】</span><span>【순서 이름】</span></li>
+      </ol>
+    </section>
+    -->
+
+    <!-- 본문 신청하기 버튼(가운데): 중요도 때문에 문의보다 위에 둠 -->
+    <div class="page-cta">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf9Ht6-6KkRQTj_CCrGhcUHIHpdpU0vH4mdWDdlfu-hPxTFQw/viewform" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>사전 신청 하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
     </div>
-    <p class="percent intro intro--4"><span class="value"><span class="num">60</span>%</span><span class="rocket" aria-hidden="true">🚀</span></p>
 
-    <p class="visually-hidden">신청 양식은 준비 중입니다. 곧 열립니다.</p>
+    <!-- 4. 문의 -->
+    <section aria-labelledby="contact-title">
+      <h2 id="contact-title" class="outline">문의</h2>
+      <div class="panel pixel-box">
+        <p>행사 관련 문의는 아래로 연락해 주세요.</p>
+        <dl class="info" style="margin-top: 24px">
+          <div><dt class="label">부서</dt><dd>사업전략실 · 사업개발파트</dd></div>
+          <div><dt class="label">이메일</dt><dd>biz@seumlaw.com</dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
 
+  <footer class="site-footer">
+    <p class="footer-name">법무법인 세움</p>
+    <p>
+      <span><strong>대표변호사</strong> 정호석</span> <span aria-hidden="true">|</span>
+      <span><strong>광고책임변호사</strong> 이승민</span> <span aria-hidden="true">|</span>
+      <span><strong>개인정보보호책임자</strong> 이현섭</span>
+    </p>
+    <address>
+      <span>(06141) 서울특별시 강남구 테헤란로 211</span>
+      <span>한국고등교육재단빌딩 5층, 9층, 13층</span>
+    </address>
+    <p>
+      <span><strong>전화</strong> <a href="tel:025623115">02.562.3115</a></span> <span aria-hidden="true">|</span>
+      <span><strong>팩스</strong> 02.562.3393</span> <span aria-hidden="true">|</span>
+      <span><strong>사업자등록번호</strong> 113-86-62209</span>
+    </p>
+    <p class="footer-notice">CES®는 미국소비자기술협회(CTA)의 등록 상표이며, 본 행사는 CTA가 주최하거나 후원하는 공식 행사가 아닙니다.</p>
+    <p class="footer-copy">© 2026 법무법인 세움 <span aria-hidden="true">|</span> <a href="https://www.seumlaw.com/" target="_blank" rel="noopener">www.seumlaw.com<span class="visually-hidden"> (새 창에서 열림)</span></a></p>
+  </footer>
+
+  <!-- 모바일 하단 고정 신청하기 버튼(767px 이하에서만 보임) -->
+  <a class="btn cta-fixed" href="https://docs.google.com/forms/d/e/1FAIpQLSf9Ht6-6KkRQTj_CCrGhcUHIHpdpU0vH4mdWDdlfu-hPxTFQw/viewform" target="_blank" rel="noopener"><span class="rocket rocket--lead" aria-hidden="true"></span>사전 신청 하기<span class="rocket" aria-hidden="true"></span><span class="visually-hidden"> (새 창에서 열림)</span></a>
+
   <script>
-    // 진행 바의 --p 값을 읽어 숫자·화면낭독기 값을 맞추고,
-    // 바가 차오르는 동안 실제 채워진 폭을 보고 숫자를 0%부터 올린다.
+    // 모바일 하단 고정 신청하기 버튼(767px 이하에만 있음): 아래 두 조건을 모두 만족할 때만 보임
+    //  ① 히어로 신청하기 버튼이 화면 위로 완전히 지나감  ② 맨 아래 신청하기 버튼이 화면에 안 보임
+    // 나타나고 숨겨지는 것은 한 번에(움직임 없음). 이 기능을 못 쓰는 브라우저에서는 고정 버튼이 항상 보임
     (function () {
-      var bar = document.querySelector('.progress');
-      var fill = bar.querySelector('.progress__fill');
-      var num = document.querySelector('.percent .num');
-      var p = parseInt(getComputedStyle(bar).getPropertyValue('--p'), 10) || 0;
+      var cta = document.querySelector('.cta-fixed');
+      var heroBtn = document.querySelector('.hero .btn');
+      var bottomBtn = document.querySelector('.page-cta');
+      if (!cta || !heroBtn || !bottomBtn || !('IntersectionObserver' in window)) return;
+      var heroPassed = false;      // 히어로 버튼이 화면 위쪽으로 벗어났는지
+      var bottomShown = false;     // 맨 아래 버튼이 화면에 보이는지
+      cta.classList.add('is-hidden');   // 첫 화면은 히어로 버튼이 보이므로 숨긴 채 시작
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.target === heroBtn) heroPassed = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+          else bottomShown = e.isIntersecting;
+        });
+        cta.classList.toggle('is-hidden', !(heroPassed && !bottomShown));
+      });
+      watch.observe(heroBtn);
+      watch.observe(bottomBtn);
+    })();
 
-      bar.setAttribute('aria-valuenow', p);   // 화면낭독기에는 최종값만 전달
-      num.textContent = p;
+    // 첫 등장 연출: 서체(글자용·이모지용)를 받으면 출발, 늦어도 1.5초 뒤 출발. 3.1초에 끝남
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('is-booting')) return;
 
-      // 등장 순서 출발: 서체(글자용·이모지용)를 다 받으면 바로, 늦어도 1.5초 뒤에는 출발
+      // 퍼센트 숫자: 파란 채움이 실제로 채워진 폭을 읽어 0 → 100으로 올림(채움과 어긋나지 않게)
+      var bar = document.querySelector('.boot__bar');
+      var fill = document.querySelector('.boot__fill');
+      var count = document.querySelector('.boot__count');
+      (function tick() {
+        if (!root.classList.contains('is-booting')) return;
+        var p = Math.min(100, Math.round(fill.getBoundingClientRect().width / bar.clientWidth * 100));
+        count.textContent = p;
+        if (p < 100) requestAnimationFrame(tick);
+      })();
+
       var started = false;
       function start() {
         if (started) return;
         started = true;
-        document.documentElement.classList.remove('is-waiting');
-        setTimeout(finish, 5000);             // 혹시 애니메이션이 안 돌아도 출발 5초 뒤엔 최종값(바는 2.8초에 다 참)
+        root.classList.remove('is-waiting');
+        setTimeout(function () {
+          root.classList.remove('is-booting');   // 연출 끝: 진행 바를 지우고 평소 화면으로
+        }, 3200);
       }
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { start(); return; }
-
-      var done = false;
-      function finish() { done = true; num.textContent = p; }
-      function tick() {
-        if (done) return;
-        var cs = getComputedStyle(bar);
-        var inner = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        num.textContent = Math.round(fill.getBoundingClientRect().width / inner * 100);
-        requestAnimationFrame(tick);
-      }
-      fill.addEventListener('animationend', finish);
-      tick();
-
       setTimeout(start, 1500);
       if (document.fonts && document.fonts.load) {
         Promise.all([
-          document.fonts.load('700 48px "Mona10x12"', 'COMING SOON'),
-          document.fonts.load('40px "Mona12"', '10%🚀⭐')
+          document.fonts.load('700 48px "Mona10x12"', 'SEUM Dinner READY!'),
+          document.fonts.load('24px "Mona12"', '⭐🌟🌕🌍')
         ]).then(start, start);
       } else {
         start();
       }
     })();
+
+    // 배경 흐름: 뒤 겹(점)은 240초, 앞 겹(별·달·지구)은 120초에 화면 폭 하나만큼 왼쪽으로.
+    // 픽셀이 번지지 않게 1px 단위로 끊어서 움직임. 움직임 줄이기 설정이면 시작하지 않음
+    (function () {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var layers = [
+        { el: document.querySelector('.sky__layer--back'),  period: 240000 },
+        { el: document.querySelector('.sky__layer--front'), period: 120000 }
+      ];
+      layers.forEach(function (l) {
+        var copy = l.el.querySelector('.sky__set').cloneNode(true);   // 같은 장식을 오른쪽에 한 벌 더
+        copy.classList.add('sky__set--copy');
+        l.el.appendChild(copy);
+        l.last = -1;
+      });
+      var t0 = performance.now();
+      function frame(now) {
+        var w = window.innerWidth;
+        layers.forEach(function (l) {
+          var x = Math.floor((now - t0) / l.period * w) % w;
+          if (x !== l.last) { l.el.style.transform = 'translateX(' + (-x) + 'px)'; l.last = x; }
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // ▼: 40px 넘게 스크롤하면 숨기고, 맨 위로 돌아오면 다시 보여 줌
+    (function () {
+      var more = document.querySelector('.more');
+      if (!more) return;
+      function update() { more.classList.toggle('is-hidden', window.scrollY > 40); }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+
+    // 아이폰 Safari에서 버튼을 누를 때 눌림(:active)이 보이게 하는 장치(동작 없음)
+    document.addEventListener('touchstart', function () {}, { passive: true });
   </script>
 
 </body>
